@@ -1,4 +1,4 @@
-# mediapipe-hand-gesture-recognition
+# mediapipe-virtual-paint
 
 Este proyecto utiliza la tarea `Hand Landmarker` de Google MediaPipe para detectar y obtener los puntos de referencia (*landmarks*) de una mano captada mediante la cámara.
 
