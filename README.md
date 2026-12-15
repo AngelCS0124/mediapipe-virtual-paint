@@ -14,7 +14,7 @@ El reconocimiento se implementa mediante condiciones sencillas basadas en la pos
 
 En el modo de dibujo, se utiliza el punto de referencia correspondiente a la punta del dedo índice como pincel virtual. Su posición se sigue continuamente para registrar los movimientos y generar trazos sobre el lienzo.
 
-Por otro lado, en el modo de borrado, basta con mostrar la mano abierta para eliminar todos los trazos realizados hasta el momento.
+Por otro lado, en el modo de borrado, basta con mostrar la mano abierta para que se muestre un poligono sobre la palma de la mano, el cual actuará como borrador y, al entrar en contacto con algún trazo, lo borrará del lienzo.
 
 Cualquier otro gesto se interpreta como modo de reposo, durante el cual no se realiza ninguna acción.
 

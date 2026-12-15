@@ -118,6 +118,9 @@ with vision.HandLandmarker.create_from_options(options) as landmarker:
     punto_anterior = None
     cx, cy = 0, 0
 
+    indices_palma = [0, 1, 2, 5, 9, 13, 17]
+    puntos_palma = []
+
     while cap.isOpened():
         success, frame = cap.read()
         if not success: break
@@ -179,9 +182,18 @@ with vision.HandLandmarker.create_from_options(options) as landmarker:
                 cv2.line(lienzo, punto_anterior, (cx, cy), color_actual, 3)
             punto_anterior = (cx, cy)
         elif modo == "borrado":
-            # se reinicia el frame de lienzo al borrar, borrando todos los trazos
-            punto_anterior = None
-            lienzo = np.zeros_like(frame)
+            # se reinician las coordenadas de los puntos de la palma
+            puntos_palma = []
+
+            for i in indices_palma:
+                cx, cy = int((result.hand_landmarks[0][i].x) * w), int((result.hand_landmarks[0][i].y) * h)
+                # se agrega cada punto con sus nuevas coordenadas
+                puntos_palma.append([cx, cy])
+
+            puntos_palma_array = np.array(puntos_palma, dtype=np.int32)
+            # se dibuja el contorno del borrador y el color negro que al ser filtrado borará lo del lienzo
+            cv2.polylines(frame, [puntos_palma_array], True, (237, 138, 211), 2)
+            cv2.fillPoly(lienzo, [puntos_palma_array], (0, 0, 0))
 
         # frame de lienzo a un solo canal (blanco y negro)
         lienzo_bw = cv2.cvtColor(lienzo, cv2.COLOR_BGR2GRAY)
